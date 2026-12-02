@@ -18,7 +18,7 @@ O estado inicial dos 34 registros destacados em amarelo é **Contato realizado**
 2. Execute o conteúdo de `supabase-setup.sql`.
 3. Em **Authentication → Users**, convide as pessoas que devem acessar o acompanhamento. Não habilite cadastro público.
 4. Em **Authentication → URL Configuration**, adicione a URL final do GitHub Pages à lista de URLs permitidas. Use também essa URL como redirect para redefinição de senha.
-5. Em **Project Settings → API**, confirme que `site/config.js` contém o project URL e a publishable key desse mesmo projeto. A chave publishable pode ficar no frontend; nunca coloque a `service_role` aqui.
+5. Em **Project Settings → API**, confirme que `config.js` contém o project URL e a publishable key desse mesmo projeto. A chave publishable pode ficar no frontend; nunca coloque a `service_role` aqui.
 
 O SQL cria tabelas exclusivas com prefixo `lead_followup_`, RLS para usuários autenticados, histórico automático de alterações de status/permissão e função de importação. Não altera tabelas do sistema de estoque.
 
