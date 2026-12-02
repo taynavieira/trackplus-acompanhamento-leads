@@ -1,5 +1,10 @@
 -- Execute no SQL Editor do projeto Supabase existente.
 -- Tabelas exclusivas do acompanhamento de leads; sem acesso anonimo.
+create table if not exists public.lead_followup_members (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  criado_em timestamptz not null default now()
+);
+
 create table if not exists public.lead_followup_leads (
   id text primary key,
   nome text not null default '',
@@ -38,14 +43,30 @@ create index if not exists lead_followup_events_lead_idx on public.lead_followup
 
 alter table public.lead_followup_leads enable row level security;
 alter table public.lead_followup_events enable row level security;
-drop policy if exists lead_followup_leads_authenticated on public.lead_followup_leads;
-create policy lead_followup_leads_authenticated on public.lead_followup_leads for all to authenticated using (true) with check (true);
-drop policy if exists lead_followup_events_authenticated on public.lead_followup_events;
-create policy lead_followup_events_authenticated on public.lead_followup_events for all to authenticated using (true) with check (true);
+alter table public.lead_followup_members enable row level security;
+
+drop policy if exists lead_followup_members_self on public.lead_followup_members;
+create policy lead_followup_members_self on public.lead_followup_members
+  for select to authenticated using (user_id = (select auth.uid()));
+drop policy if exists lead_followup_leads_members on public.lead_followup_leads;
+create policy lead_followup_leads_members on public.lead_followup_leads for all to authenticated
+  using (exists (select 1 from public.lead_followup_members m where m.user_id = (select auth.uid())) )
+  with check (exists (select 1 from public.lead_followup_members m where m.user_id = (select auth.uid())) );
+drop policy if exists lead_followup_events_members on public.lead_followup_events;
+create policy lead_followup_events_members on public.lead_followup_events for all to authenticated
+  using (exists (select 1 from public.lead_followup_members m where m.user_id = (select auth.uid())) )
+  with check (exists (select 1 from public.lead_followup_members m where m.user_id = (select auth.uid())) );
+
+-- Autoriza as contas que ja fazem parte deste projeto Supabase.
+insert into public.lead_followup_members(user_id)
+select id from auth.users where deleted_at is null
+on conflict (user_id) do nothing;
+
+grant select on public.lead_followup_members to authenticated;
 grant select, insert, update on public.lead_followup_leads to authenticated;
 grant select, insert on public.lead_followup_events to authenticated;
 grant usage, select on sequence public.lead_followup_events_id_seq to authenticated;
-revoke all on public.lead_followup_leads, public.lead_followup_events from anon;
+revoke all on public.lead_followup_members, public.lead_followup_leads, public.lead_followup_events from anon;
 
 create or replace function public.lead_followup_stamp_update()
 returns trigger language plpgsql set search_path = '' as $$
@@ -55,7 +76,7 @@ create trigger lead_followup_stamp_update before update on public.lead_followup_
 for each row execute function public.lead_followup_stamp_update();
 
 create or replace function public.lead_followup_log_changes()
-returns trigger language plpgsql security definer set search_path = '' as $$
+returns trigger language plpgsql security invoker set search_path = '' as $$
 begin
   if old.status is distinct from new.status then
     insert into public.lead_followup_events(lead_id,tipo,status_anterior,status_novo,usuario)
@@ -74,6 +95,8 @@ end $$;
 drop trigger if exists lead_followup_log_changes on public.lead_followup_leads;
 create trigger lead_followup_log_changes after update on public.lead_followup_leads
 for each row execute function public.lead_followup_log_changes();
+revoke all on function public.lead_followup_stamp_update() from public, anon, authenticated;
+revoke all on function public.lead_followup_log_changes() from public, anon, authenticated;
 
 create or replace function public.lead_followup_import(p_rows jsonb, p_highlight_ids text[] default '{}')
 returns jsonb language plpgsql security invoker set search_path = '' as $$

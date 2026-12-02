@@ -20,7 +20,7 @@ O estado inicial dos 34 registros destacados em amarelo é **Contato realizado**
 4. Em **Authentication → URL Configuration**, adicione a URL final do GitHub Pages à lista de URLs permitidas. Use também essa URL como redirect para redefinição de senha.
 5. Em **Project Settings → API**, confirme que `config.js` contém o project URL e a publishable key desse mesmo projeto. A chave publishable pode ficar no frontend; nunca coloque a `service_role` aqui.
 
-O SQL cria tabelas exclusivas com prefixo `lead_followup_`, RLS para usuários autenticados, histórico automático de alterações de status/permissão e função de importação. Não altera tabelas do sistema de estoque.
+O SQL cria tabelas exclusivas com prefixo `lead_followup_`, RLS e uma lista de membros autorizados, histórico automático de alterações de status/permissão/notas e função de importação. Não altera tabelas do sistema de estoque. As contas que já existem no projeto são incluídas na lista na primeira execução. Para autorizar uma pessoa convidada depois, use o SQL Editor: `insert into public.lead_followup_members(user_id) select id from auth.users where email = 'email-da-pessoa' on conflict do nothing;`.
 
 ## Importação inicial
 
