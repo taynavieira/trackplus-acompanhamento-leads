@@ -1,0 +1,8 @@
+# Dados operacionais e backups nunca devem entrar no repositório.
+*.csv
+*.json
+!package.json
+!package-lock.json
+.env*
+node_modules/
+.DS_Store
