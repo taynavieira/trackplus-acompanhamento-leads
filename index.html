@@ -96,6 +96,10 @@
     tr.lead-row:hover td{background:#fafcfd}
     tr.lead-row td:first-child{border-left:5px solid var(--tfg,transparent)}
     .name{font-weight:800;font-size:15px}
+    .namebtn{border:0;background:none;padding:0;text-align:left;color:var(--ink);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(20,33,43,.25);text-underline-offset:3px}
+    .namebtn:hover{color:var(--orange-dark);text-decoration-color:currentColor}
+    .idsub{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    td[data-l="Contato"] .sub{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .sub{font-size:12px;color:var(--muted);margin-top:2px}
     .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
     .pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
@@ -232,7 +236,7 @@
       <div class="section-title"><div><div class="kicker">Visão geral</div><h2>Status dos leads</h2><p>Clique num cartão para filtrar a lista. Clique de novo para tirar o filtro.</p></div></div>
       <section class="tiles" id="tiles" aria-label="Filtrar por status"></section>
 
-      <div class="section-title"><div><div class="kicker">Acompanhamento</div><h2>Lista de leads</h2><p>Mude o status direto na linha ou clique em "Registrar contato" para anotar a conversa.</p></div></div>
+      <div class="section-title"><div><div class="kicker">Acompanhamento</div><h2>Lista de leads</h2><p>Mude o status direto na linha, clique em "Registrar contato" para anotar a conversa ou no nome para ver o histórico.</p></div></div>
       <section class="panel" id="listPanel">
         <div class="filterbar">
           <div class="filters">
@@ -447,7 +451,7 @@
         const nr=x.proximo_retorno?String(x.proximo_retorno).slice(0,10):'';
         const nrHtml=nr?('<span class="'+(nr<t&&x.status!=='nao_quis'?'due-late':nr===t?'due':'')+'">'+esc(fmtDate(nr))+'</span>'+(nr<t&&x.status!=='nao_quis'?'<div class="sub">atrasado</div>':nr===t?'<div class="sub">hoje</div>':'')):'—';
         return '<tr class="lead-row st-'+esc(x.status)+(m?' moved':'')+'" data-id="'+esc(x.id)+'">'
-          +'<td><div class="name">'+esc(x.nome)+'</div><div class="sub">'+esc(x.id)+'</div>'
+          +'<td><button type="button" class="name namebtn" onclick="openLead(\''+esc(x.id)+'\')" title="Abrir o lead">'+esc(x.nome)+'</button><div class="sub idsub" title="'+esc(x.id)+'">'+esc(x.id)+'</div>'
             +(m?'<div class="moved-note">Agora em "'+esc(STATUS_LABEL[x.status]||x.status)+'". Sai desta lista em instantes. <button type="button" onclick="undoStatus(\''+esc(x.id)+'\')">Desfazer</button></div>':'')+'</td>'
           +'<td data-l="Contato">'+esc(x.whatsapp||'—')+'<div class="sub">'+esc(x.email||'')+'</div></td>'
           +'<td data-l="Localização">'+esc(x.cidade||'—')+(x.uf?'<div class="sub">'+esc(stateLabel(x.uf))+'</div>':'')+'</td>'
@@ -455,7 +459,7 @@
           +'<td data-l="Status"><select class="status-select" aria-label="Status de '+esc(x.nome)+'" onchange="changeStatus(\''+esc(x.id)+'\',this.value)">'+STATUSES.map(s=>'<option value="'+s[0]+'"'+(s[0]===x.status?' selected':'')+'>'+esc(s[1])+'</option>').join('')+'</select></td>'
           +'<td data-l="Último contato">'+(x.ultimo_contato_em?esc(fmtDate(x.ultimo_contato_em)):'—')+(x.ultimo_contato_canal?'<div class="sub">'+esc(x.ultimo_contato_canal)+'</div>':'')+'</td>'
           +'<td data-l="Próximo retorno">'+nrHtml+'</td>'
-          +'<td><div class="row-actions"><button type="button" class="btn contact" onclick="openLead(\''+esc(x.id)+'\',true)">Registrar contato</button><button type="button" class="btn" onclick="openLead(\''+esc(x.id)+'\')">Abrir</button></div></td>'
+          +'<td><div class="row-actions"><button type="button" class="btn contact" onclick="openLead(\''+esc(x.id)+'\',true)">Registrar contato</button></div></td>'
           +'</tr>'}).join('')||'<tr><td colspan="8" class="empty">Nenhum lead encontrado com esses filtros.'+(statusFilter||$('q').value?' <button type="button" class="linkbtn" onclick="clearFilters()">Limpar filtros</button>':'')+'</td></tr>';
       $('pageInfo').textContent='Página '+page+' de '+pages+' · '+filtered.length.toLocaleString('pt-BR')+' leads nesta lista';
       $('prevPage').disabled=page<=1;$('nextPage').disabled=page>=pages;
