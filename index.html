@@ -3,118 +3,574 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#13243b">
+  <meta name="theme-color" content="#091920">
   <title>TrackPlus | Acompanhamento de Leads</title>
   <style>
-    :root{--navy:#13243b;--navy2:#203b60;--blue:#2867df;--blue-soft:#edf4ff;--bg:#f4f7fb;--ink:#1d2a3e;--muted:#718098;--line:#e4eaf2;--green:#12805c;--green-soft:#e8f7f0;--orange:#a95d0a;--orange-soft:#fff3df;--red:#b8414c;--red-soft:#fff0f0;--purple:#6545a3;--shadow:0 12px 34px #1c36530b}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,"Segoe UI",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-    .shell{max-width:1500px;margin:auto;padding:28px clamp(16px,3vw,42px) 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:24px}.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--navy2),var(--navy));color:#fff;display:grid;place-items:center;font-weight:900;letter-spacing:.4px;box-shadow:0 6px 15px #13243b26}.brand h1{font-size:19px;line-height:1.2;margin:0}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:1px solid var(--line);background:#fff;color:var(--ink);padding:9px 13px;border-radius:9px;font-weight:650;transition:.15s}.btn:hover{border-color:#a9bdd9;transform:translateY(-1px)}.btn.primary{background:var(--blue);color:white;border-color:var(--blue)}.btn.primary:hover{background:#1f59c9}.btn:disabled{opacity:.55;cursor:wait;transform:none}
-    .section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:28px 0 12px}.section-title h2{font-size:16px;margin:0}.section-title p{font-size:12px;color:var(--muted);margin:3px 0 0}.section-kicker{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--blue);margin-bottom:3px}
-    .cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.card,.panel{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.metric{position:relative;padding:16px 17px;min-height:108px;cursor:pointer;overflow:hidden;transition:.15s}.metric:hover{border-color:#a9c0e5;transform:translateY(-2px)}.metric span{font-size:11px;color:var(--muted);font-weight:650}.metric b{display:block;font-size:28px;line-height:1.2;margin:9px 0 4px;letter-spacing:-.5px}.metric small{font-size:10px;color:var(--muted)}.metric:after{content:"";position:absolute;width:44px;height:44px;border-radius:50%;right:-12px;top:-12px;background:var(--blue-soft)}.metric[data-key="contato_realizado"]:after{background:var(--green-soft)}.metric[data-key="sem_resposta"]:after{background:#f2edff}.metric[data-key="nao_quis"]:after{background:var(--red-soft)}.metric[data-key="aguardando_autorizacao"]:after{background:var(--orange-soft)}
-    .notice{display:flex;gap:12px;align-items:flex-start;background:#eef5ff;border:1px solid #d6e5fb;color:#385475;padding:13px 15px;border-radius:12px;margin:15px 0 24px;font-size:12px}.notice-icon{width:23px;height:23px;flex:0 0 23px;border-radius:50%;background:#d9e9ff;color:#2867df;display:grid;place-items:center;font-weight:900}.notice b{display:block;color:#274569;margin-bottom:2px}
-    .state-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.state-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:white;box-shadow:var(--shadow);transition:.15s}.state-card:hover{transform:translateY(-1px);border-color:#c8d5e7}.state-top{display:flex;justify-content:space-between;align-items:center;gap:8px}.state-top strong{font-size:13px}.state-count{font-size:10px;color:var(--muted);margin-top:7px}.state-count b{color:var(--ink)}.state-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:13px}.state-badge,.pill{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:99px;font-size:10px;font-weight:750;white-space:nowrap}.state-badge:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}.is-authorized{background:var(--green-soft);color:#11734f}.is-unauthorized{background:var(--orange-soft);color:#895a0b}.state-toggle{border:1px solid var(--line);border-radius:8px;background:white;padding:7px 9px;color:var(--blue);font-size:10px;font-weight:750}.state-toggle:hover{background:var(--blue-soft);border-color:#c6d8f7}.state-toggle.revoke{color:var(--red)}.state-toggle.revoke:hover{background:var(--red-soft);border-color:#f1caca}.state-summary{color:var(--muted);font-size:11px}
-    .panel{overflow:hidden}.panel-head{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}.panel-head h2{font-size:15px;margin:0}.filters{display:flex;gap:9px;flex-wrap:wrap;padding:13px 16px}.filters input,.filters select{border:1px solid var(--line);border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);min-height:40px}.filters input{flex:1;min-width:220px}.filters select{min-width:155px}.filters input:focus,.filters select:focus,.field input:focus,.field select:focus,.field textarea:focus{outline:3px solid #2867df1c;border-color:#7da2e6}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th{text-align:left;padding:11px 14px;color:var(--muted);font-size:10px;letter-spacing:.5px;text-transform:uppercase;background:#f9fbfd}td{padding:11px 14px;border-top:1px solid #edf0f5;font-size:12px}tr:hover td{background:#fafcff}.name{font-weight:750}.sub{font-size:10px;color:var(--muted);margin-top:2px}.pill{border-radius:20px;padding:5px 9px;font-size:10px;font-weight:750;background:#eef1f5;color:#536176}.p-pending{background:var(--blue-soft);color:#245bb5}.p-auth{background:var(--orange-soft);color:#895a0b}.p-contact{background:var(--green-soft);color:#11734f}.p-noanswer{background:#f0eaff;color:#6545a3}.p-declined{background:var(--red-soft);color:#b32f3a}.table-status{border:1px solid var(--line);border-radius:7px;padding:6px;font-size:11px;background:white;max-width:180px;color:var(--ink)}.count{color:var(--muted);font-size:11px}.rowbtn{border:0;background:none;color:var(--blue);font-weight:750;cursor:pointer}.empty{text-align:center;color:var(--muted);padding:35px}.tablefoot{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.pager{display:flex;gap:6px}
-    .overlay{display:none;position:fixed;inset:0;background:#12213b88;z-index:5;align-items:center;justify-content:center;padding:16px}.overlay.open{display:flex}.modal{width:min(760px,96vw);max-height:92vh;overflow:auto;background:white;border-radius:16px;box-shadow:0 20px 70px #10223c30}.mh{padding:18px 21px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:start;gap:12px}.mh h2{margin:0;font-size:18px}.mh p{margin:3px 0;color:var(--muted);font-size:12px}.mb{padding:19px 21px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:grid;gap:5px}.field label{font-size:11px;font-weight:700;color:#59677c}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;font:inherit}.field textarea{min-height:74px;resize:vertical}.full{grid-column:1/-1}.auth{background:var(--blue-soft);color:#385475;border:1px solid #d6e5fb;border-radius:9px;padding:11px 13px;font-size:11px}.history{border-top:1px solid var(--line);margin-top:16px;padding-top:13px}.history h3{font-size:12px;margin:0 0 8px}.event{padding:8px 10px;border-radius:8px;background:#f6f8fb;margin:6px 0;font-size:11px}.event small{color:var(--muted);display:block}.mf{padding:13px 21px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px}
-    .auth-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top right,#e4efff,transparent 46%),var(--bg)}.login{width:min(430px,100%);padding:28px}.login h2{margin:20px 0 0}.login p{color:var(--muted);font-size:13px}.login .field{margin:14px 0}.login .notice{margin:16px 0}.login .btn{width:100%;margin-top:8px}.login .rowbtn{display:block;margin:13px auto 0}.login .brand{margin-bottom:12px}.login-error{color:var(--red);font-size:12px}.toast{position:fixed;bottom:18px;right:18px;background:#13243b;color:#fff;padding:12px 16px;border-radius:10px;z-index:8;max-width:380px;box-shadow:0 8px 30px #13243b44}
-    @media(max-width:1100px){.state-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:760px){.shell{padding:17px 15px 36px}.top{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.state-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-title{align-items:flex-start;flex-direction:column}.filters input{min-width:100%}.filters select{flex:1;min-width:140px}}@media(max-width:480px){.brand h1{font-size:17px}.state-grid{grid-template-columns:1fr}.metric{padding:13px;min-height:98px}.metric b{font-size:24px}.grid{grid-template-columns:1fr}.full{grid-column:auto}.tablefoot{align-items:flex-start;gap:10px;flex-direction:column}}
+    /* Layout: barra superior escura, cartões de status coloridos que filtram, barra de filtros fixa e lista de leads.
+       Cada status tem uma cor própria, repetida no cartão, no seletor da linha e no modal. */
+    :root{
+      --ink:#14212b;--muted:#5f6f7c;--line:#dfe6ec;--bg:#f2f5f8;--white:#fff;
+      --night:#091920;--night2:#12303b;--orange:#ff5400;--orange-dark:#e04800;--orange-soft:#fff0e8;
+      --s-aut:#b26a00;--s-aut-bg:#fff4dc;--s-aut-line:#f6d79a;
+      --s-pre:#1f5fe0;--s-pre-bg:#e7efff;--s-pre-line:#b9cdfa;
+      --s-con:#11804f;--s-con-bg:#e2f6ea;--s-con-line:#a9dfc0;
+      --s-sem:#6d3fd6;--s-sem-bg:#efe8ff;--s-sem-line:#cfbef5;
+      --s-nao:#c62f3b;--s-nao-bg:#fde9ea;--s-nao-line:#f3b8bd;
+      --s-ret:#d14d00;--s-ret-bg:#fff0e8;--s-ret-line:#ffc6a6;
+      --shadow:0 6px 22px rgba(9,25,32,.07);--radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,"Segoe UI",Arial,sans-serif}
+    button,input,select,textarea{font:inherit}
+    button{cursor:pointer}
+    .hidden{display:none!important}
+    :focus-visible{outline:3px solid rgba(255,84,0,.45);outline-offset:2px}
+
+    /* Botões: todos com 44px ou mais */
+    .btn{min-height:44px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 16px;border-radius:11px;font-weight:700;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,border-color .15s,transform .15s}
+    .btn:hover{border-color:#b7c4cf;background:#f8fafb}
+    .btn.primary{background:var(--orange);border-color:var(--orange);color:#fff;box-shadow:0 4px 14px rgba(255,84,0,.25)}
+    .btn.primary:hover{background:var(--orange-dark);border-color:var(--orange-dark)}
+    .btn.ghost-dark{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+    .btn.ghost-dark:hover{background:rgba(255,255,255,.16)}
+    .btn.big{min-height:52px;padding:0 22px;font-size:16px}
+    .btn:disabled{opacity:.55;cursor:wait}
+
+    /* Barra superior */
+    .topbar{background:linear-gradient(120deg,var(--night) 0%,var(--night2) 100%);color:#fff}
+    .topbar-in{max-width:1500px;margin:auto;padding:18px clamp(16px,3vw,40px);display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+    .brand{display:flex;gap:13px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:14px;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:900;font-size:17px;letter-spacing:.5px;box-shadow:0 6px 16px rgba(255,84,0,.35)}
+    .brand h1{font-size:21px;line-height:1.2;margin:0}
+    .brand p{margin:3px 0 0;color:#a9c0c9;font-size:13px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .sync{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#cfe0e6;padding:0 6px}
+    .sync i{width:9px;height:9px;border-radius:50%;background:#3ddc97;box-shadow:0 0 0 4px rgba(61,220,151,.18)}
+    .sync.off i{background:#f5a524;box-shadow:0 0 0 4px rgba(245,165,36,.2)}
+
+    .shell{max-width:1500px;margin:auto;padding:24px clamp(16px,3vw,40px) 60px}
+    .kicker{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--orange-dark);margin-bottom:4px}
+    .section-title{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin:26px 0 12px;flex-wrap:wrap}
+    .section-title h2{font-size:19px;margin:0}
+    .section-title p{font-size:13px;color:var(--muted);margin:3px 0 0}
+
+    /* Cartões de status */
+    .tiles{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+    .tile{position:relative;text-align:left;border:2px solid var(--tline,var(--line));background:var(--tbg,#fff);color:var(--tfg,var(--ink));border-radius:var(--radius);padding:16px 16px 14px;min-height:120px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;box-shadow:var(--shadow);transition:transform .15s,box-shadow .15s}
+    .tile:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(9,25,32,.1)}
+    .tile .t-label{font-size:13px;font-weight:800;display:flex;align-items:center;gap:7px}
+    .tile .t-label:before{content:"";width:10px;height:10px;border-radius:50%;background:currentColor;flex-shrink:0}
+    .tile b{font-size:34px;line-height:1;letter-spacing:-1px;color:var(--ink)}
+    .tile small{font-size:12px;color:var(--muted)}
+    .tile[aria-pressed="true"]{background:var(--tfg,var(--ink));border-color:var(--tfg,var(--ink));color:#fff;box-shadow:0 10px 26px rgba(9,25,32,.18)}
+    .tile[aria-pressed="true"] b,.tile[aria-pressed="true"] small{color:#fff}
+    .tile[aria-pressed="true"]:after{content:"Filtrando";position:absolute;bottom:12px;right:12px;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;background:rgba(255,255,255,.2);padding:3px 7px;border-radius:99px}
+    .tile.all{--tfg:var(--night);--tbg:#fff;--tline:var(--line)}
+    .st-aguardando_autorizacao{--tfg:var(--s-aut);--tbg:var(--s-aut-bg);--tline:var(--s-aut-line)}
+    .st-precisa_contatar{--tfg:var(--s-pre);--tbg:var(--s-pre-bg);--tline:var(--s-pre-line)}
+    .st-contato_realizado{--tfg:var(--s-con);--tbg:var(--s-con-bg);--tline:var(--s-con-line)}
+    .st-sem_resposta{--tfg:var(--s-sem);--tbg:var(--s-sem-bg);--tline:var(--s-sem-line)}
+    .st-nao_quis{--tfg:var(--s-nao);--tbg:var(--s-nao-bg);--tline:var(--s-nao-line)}
+    .st-retorno{--tfg:var(--s-ret);--tbg:var(--s-ret-bg);--tline:var(--s-ret-line)}
+
+    /* Filtros fixos */
+    .panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .filterbar{position:sticky;top:0;z-index:4;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;padding:14px 16px;display:grid;gap:10px}
+    .filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .filters input,.filters select{min-height:46px;border:1px solid var(--line);border-radius:11px;padding:0 13px;background:#fff;color:var(--ink)}
+    .filters input{flex:1 1 260px;font-size:15px}
+    .filters select{flex:0 1 190px}
+    .filters input:focus,.filters select:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,84,0,.12)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center;min-height:0}
+    .chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 6px 0 12px;border-radius:99px;background:var(--orange-soft);color:#9a3600;font-size:13px;font-weight:700;border:1px solid #ffd2bb}
+    .chip button{border:0;background:rgba(154,54,0,.12);color:#9a3600;width:26px;height:26px;border-radius:50%;font-weight:900;line-height:1}
+    .count{font-size:13px;color:var(--muted);font-weight:600}
+    .linkbtn{border:0;background:none;color:var(--orange-dark);font-weight:800;padding:6px 4px;min-height:34px}
+
+    /* Lista */
+    .tablewrap{overflow:auto}
+    table{border-collapse:collapse;width:100%}
+    th{text-align:left;padding:12px 14px;color:var(--muted);font-size:11px;letter-spacing:.6px;text-transform:uppercase;background:#f7f9fb;border-bottom:1px solid var(--line);white-space:nowrap}
+    td{padding:14px;border-bottom:1px solid #edf1f4;font-size:14px;vertical-align:middle}
+    tr.lead-row{transition:background .3s,opacity .4s}
+    tr.lead-row:hover td{background:#fafcfd}
+    tr.lead-row td:first-child{border-left:5px solid var(--tfg,transparent)}
+    .name{font-weight:800;font-size:15px}
+    .sub{font-size:12px;color:var(--muted);margin-top:2px}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:99px;font-size:12px;font-weight:800;white-space:nowrap}
+    .pill:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+    .is-authorized{background:var(--s-con-bg);color:var(--s-con)}
+    .is-unauthorized{background:var(--s-aut-bg);color:var(--s-aut)}
+    .status-select{min-height:44px;border:2px solid var(--tline);background:var(--tbg);color:var(--tfg);border-radius:11px;padding:0 12px;font-weight:800;font-size:14px;max-width:220px;cursor:pointer}
+    .row-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:nowrap}
+    .row-actions .btn{min-height:42px;padding:0 13px;font-size:14px}
+    .btn.contact{background:var(--s-con-bg);border-color:var(--s-con-line);color:var(--s-con)}
+    .btn.contact:hover{background:#d2f0de}
+    .due{font-weight:800;color:var(--s-ret)}
+    .due-late{font-weight:800;color:var(--s-nao)}
+    tr.moved td{background:#fffbe6!important}
+    tr.moved .moved-note{display:flex}
+    .moved-note{display:none;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px;font-weight:700;color:#7a5b00}
+    .moved-note button{border:1px solid #e9d38a;background:#fff;border-radius:8px;min-height:32px;padding:0 10px;font-weight:800;color:#7a5b00}
+    .empty{text-align:center;color:var(--muted);padding:44px 20px;font-size:15px}
+    .tablefoot{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+    .pager{display:flex;gap:8px}
+
+    /* Autorização por estado (recolhível) */
+    details.states{margin-top:26px}
+    details.states>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);font-weight:800;font-size:16px;min-height:60px}
+    details.states>summary::-webkit-details-marker{display:none}
+    details.states>summary:after{content:"Mostrar";font-size:13px;color:var(--orange-dark)}
+    details.states[open]>summary:after{content:"Esconder"}
+    .state-note{margin:14px 0;background:#eef6f8;border:1px solid #d3e7ec;color:#2b4d57;padding:13px 15px;border-radius:12px;font-size:13px}
+    .state-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+    .state-card{padding:15px;border:1px solid var(--line);border-radius:13px;background:#fff;display:grid;gap:10px}
+    .state-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .state-top strong{font-size:14px}
+    .state-count{font-size:12px;color:var(--muted)}
+    .state-count b{color:var(--ink)}
+    .state-toggle{min-height:42px;border:1px solid var(--s-con-line);border-radius:10px;background:var(--s-con-bg);color:var(--s-con);padding:0 12px;font-size:13px;font-weight:800}
+    .state-toggle.revoke{border-color:var(--s-nao-line);background:var(--s-nao-bg);color:var(--s-nao)}
+
+    /* Modal */
+    .overlay{display:none;position:fixed;inset:0;background:rgba(9,25,32,.55);z-index:10;align-items:center;justify-content:center;padding:16px}
+    .overlay.open{display:flex}
+    .modal{width:min(780px,96vw);max-height:94vh;overflow:auto;background:#fff;border-radius:18px;box-shadow:0 24px 80px rgba(9,25,32,.3)}
+    .mh{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:0;background:#fff;z-index:1}
+    .mh h2{margin:0;font-size:21px}
+    .mh p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .mb{padding:20px 22px;display:grid;gap:18px}
+    .contact-box{background:#f4f8fa;border:1px solid #dde8ed;border-radius:12px;padding:13px 15px;font-size:14px;display:grid;gap:4px}
+    .group-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin-bottom:8px}
+    .seg{display:flex;flex-wrap:wrap;gap:8px}
+    .seg button{min-height:48px;padding:0 15px;border-radius:12px;border:2px solid var(--tline,var(--line));background:#fff;color:var(--tfg,var(--ink));font-weight:800;font-size:14px}
+    .seg button[aria-pressed="true"]{background:var(--tfg,var(--night));border-color:var(--tfg,var(--night));color:#fff}
+    .seg.channels button{--tfg:var(--night);--tline:var(--line)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .field{display:grid;gap:6px}
+    .field label{font-size:13px;font-weight:700;color:#3f5260}
+    .field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:11px 12px;min-height:46px}
+    .field textarea{min-height:90px;resize:vertical}
+    .field input:focus,.field textarea:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,84,0,.12)}
+    .history h3{font-size:14px;margin:0 0 8px}
+    .event{padding:10px 12px;border-radius:10px;background:#f5f8fa;margin:6px 0;font-size:13px;border-left:4px solid #c9d6de}
+    .event small{color:var(--muted);display:block;margin-top:2px}
+    .mf{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;position:sticky;bottom:0;background:#fff}
+
+    /* Login */
+    .auth-screen{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at top right,#ffe3d4,transparent 45%),linear-gradient(160deg,var(--night),var(--night2))}
+    .login{width:min(440px,100%);padding:30px;background:#fff;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.25)}
+    .login h2{margin:20px 0 4px}
+    .login p{color:var(--muted);font-size:14px;margin:0}
+    .login .field{margin:14px 0}
+    .login .btn{width:100%;margin-top:6px}
+    .login .linkbtn{display:block;margin:12px auto 0}
+    .login .brand p{color:var(--muted)}
+    .login-error{color:var(--s-nao);font-size:13px}
+    .notice{background:#eef6f8;border:1px solid #d3e7ec;color:#2b4d57;padding:12px 14px;border-radius:12px;font-size:13px;margin-top:14px}
+    .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--night);color:#fff;padding:12px 14px 12px 18px;border-radius:12px;z-index:20;max-width:min(560px,92vw);box-shadow:0 10px 34px rgba(9,25,32,.35);display:flex;align-items:center;gap:12px;font-size:14px}
+    .toast button{border:0;background:var(--orange);color:#fff;border-radius:9px;min-height:36px;padding:0 12px;font-weight:800}
+
+    @media(max-width:1250px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}.state-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    td:first-child{min-width:200px}
+    /* Abaixo de 1100px a lista vira cartões, para nada sair da tela */
+    @media(max-width:1100px){
+      table,thead,tbody,tr,td{display:block;width:100%}
+      thead{display:none}
+      tbody{padding:4px 0}
+      tr.lead-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 8px;border:1px solid var(--line);border-left:6px solid var(--tfg);border-radius:12px;margin:10px 12px;width:auto;background:#fff;padding:6px 0}
+      tr.lead-row td{border:0;padding:8px 14px;min-width:0}
+      tr.lead-row td:first-child{grid-column:1/-1;border-left:0;padding-top:12px;min-width:0}
+      tr.lead-row td:last-child{grid-column:1/-1}
+      tr.lead-row td[data-l]:before{content:attr(data-l);display:block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:3px}
+      tr.lead-row td[data-l="Status"]{grid-column:span 2}
+      .row-actions{justify-content:flex-start;padding-bottom:4px;flex-wrap:wrap}
+      .status-select{max-width:none;width:100%}
+      tr.lead-row td.empty,tbody td.empty{grid-column:1/-1}
+    }
+    @media(max-width:820px){
+      .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .state-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .grid2{grid-template-columns:1fr}
+      .filters select{flex:1 1 45%}
+      tr.lead-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    }
+    @media(max-width:480px){tr.lead-row{grid-template-columns:1fr}tr.lead-row td[data-l="Status"]{grid-column:auto}.row-actions .btn{flex:1}}
+    @media(max-width:480px){.state-grid{grid-template-columns:1fr}.brand h1{font-size:18px}.tile b{font-size:28px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
   </style>
 </head>
 <body>
   <section id="authScreen" class="auth-screen">
-    <div class="card login">
+    <div class="login">
       <div class="brand"><div class="logo">TP</div><div><h1>Acompanhamento de Leads</h1><p>Área de acesso da equipe</p></div></div>
       <div id="configError" class="notice hidden"></div>
       <form id="loginForm"><h2>Entrar</h2><p>Acesso somente para pessoas convidadas pela equipe TrackPlus.</p>
         <div class="field"><label for="loginEmail">E-mail</label><input id="loginEmail" type="email" autocomplete="email" required></div>
         <div class="field"><label for="loginPassword">Senha</label><input id="loginPassword" type="password" autocomplete="current-password" required></div>
-        <button id="loginButton" class="btn primary" type="submit">Entrar</button>
-        <button id="resetButton" class="rowbtn" type="button">Enviar link para definir/redefinir senha</button>
+        <button id="loginButton" class="btn primary big" type="submit">Entrar</button>
+        <button id="resetButton" class="linkbtn" type="button">Enviar link para definir ou redefinir a senha</button>
         <div id="authError" class="sub" role="status" style="margin-top:12px"></div>
       </form>
-      <div class="notice"><span class="notice-icon">i</span><div><b>Área privada</b>Sem cadastro público. Peça ao responsável um convite para acessar.</div></div>
+      <div class="notice"><b>Área privada.</b> Sem cadastro público. Peça ao responsável um convite para acessar.</div>
     </div>
   </section>
 
-  <main id="appScreen" class="shell hidden">
-    <header class="top">
+  <div id="appScreen" class="hidden">
+    <header class="topbar"><div class="topbar-in">
       <div class="brand"><div class="logo">TP</div><div><h1>Acompanhamento de Leads</h1><p>Equipe TrackPlus · base compartilhada</p></div></div>
-      <div class="actions"><button class="btn" onclick="openImport()">Importar CSV</button><button class="btn" onclick="exportCsv()">Exportar CSV</button><button class="btn" onclick="exportBackup()">Backup JSON</button><button class="btn" onclick="signOut()">Sair</button></div>
-    </header>
-
-    <div class="section-title"><div><div class="section-kicker">Visão geral</div><h2>Acompanhe os leads da equipe</h2><p>Selecione um cartão para filtrar a lista pelo status.</p></div></div>
-    <section class="cards" id="metrics" aria-label="Resumo por status"></section>
-    <div class="notice"><span class="notice-icon">i</span><div><b>Autorização controlada por estado</b>Libere um estado somente depois de confirmar a autorização de contato. A alteração atualiza a indicação de todos os leads daquele UF. O sistema não envia mensagens.</div></div>
-
-    <div class="section-title"><div><div class="section-kicker">Permissões</div><h2>Autorização por estado</h2><p>Quando um estado estiver liberado, todos os leads daquele UF serão marcados como autorizados.</p></div><span id="stateSummary" class="state-summary"></span></div>
-    <section id="statePermissions" class="state-grid" aria-label="Autorização por estado"></section>
-
-    <div class="section-title"><div><div class="section-kicker">Acompanhamento</div><h2>Lista de leads</h2><p>Pesquise, filtre e abra um registro para ver o histórico ou atualizar o status.</p></div></div>
-    <section class="panel">
-      <div class="panel-head"><h2>Leads</h2><span class="count" id="resultCount"></span></div>
-      <div class="filters">
-        <input id="q" placeholder="Buscar por nome, cidade, e-mail ou telefone" oninput="applyFilters()" aria-label="Buscar leads">
-        <select id="statusFilter" onchange="applyFilters()"><option value="">Todos os status</option></select>
-        <select id="stateFilter" onchange="applyFilters()"><option value="">Todos os estados</option></select>
-        <select id="cityFilter" onchange="applyFilters()"><option value="">Todas as cidades</option></select>
-        <select id="permissionFilter" onchange="applyFilters()"><option value="">Todas as permissões</option><option value="autorizado">Com autorização</option><option value="sem_autorizacao">Sem autorização</option></select>
+      <div class="actions">
+        <span id="sync" class="sync" role="status"><i></i><span>Conectando…</span></span>
+        <button class="btn ghost-dark" type="button" onclick="openImport()">Importar CSV</button>
+        <button class="btn ghost-dark" type="button" onclick="exportCsv()">Exportar CSV</button>
+        <button class="btn ghost-dark" type="button" onclick="exportBackup()">Backup</button>
+        <button class="btn ghost-dark" type="button" onclick="signOut()">Sair</button>
       </div>
-      <div class="tablewrap"><table><thead><tr><th>Lead</th><th>Contato</th><th>Localização</th><th>Permissão</th><th>Status</th><th>Último contato</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
-      <footer class="tablefoot"><span id="pageInfo"></span><div class="pager"><button id="prevPage" class="btn" onclick="changePage(-1)">‹ Anterior</button><button id="nextPage" class="btn" onclick="changePage(1)">Próxima ›</button></div></footer>
-    </section>
-  </main>
+    </div></header>
 
-  <div id="detailOverlay" class="overlay" onclick="if(event.target===this)closeLead()"><section class="modal"><header class="mh"><div><h2 id="mName"></h2><p id="mLocation"></p></div><button class="btn" onclick="closeLead()">Fechar</button></header><div class="mb"><div id="mContact" class="auth"></div><div class="grid" style="margin-top:13px"><div class="field"><label for="mStatus">Status do lead</label><select id="mStatus"></select></div><div class="field"><label for="mNext">Próximo retorno</label><input id="mNext" type="date"></div><div class="field full"><label for="mChannel">Registrar contato</label><select id="mChannel"><option value="">Não registrar contato agora</option><option>WhatsApp</option><option>Ligação</option><option>E-mail</option><option>Outro</option></select></div><div class="field"><label for="mDate">Data do contato</label><input id="mDate" type="date"></div><div class="field full"><label for="mNote">Observação do contato / notas</label><textarea id="mNote" placeholder="Ex.: falou com responsável, pediu retorno em outra data..."></textarea></div></div><div class="history"><h3>Histórico</h3><div id="mHistory"></div></div></div><footer class="mf"><button class="btn" onclick="closeLead()">Cancelar</button><button id="saveLeadBtn" class="btn primary" onclick="saveLead()">Salvar acompanhamento</button></footer></section></div>
+    <main class="shell">
+      <div class="section-title"><div><div class="kicker">Visão geral</div><h2>Status dos leads</h2><p>Clique num cartão para filtrar a lista. Clique de novo para tirar o filtro.</p></div></div>
+      <section class="tiles" id="tiles" aria-label="Filtrar por status"></section>
 
-  <div id="importOverlay" class="overlay" onclick="if(event.target===this)closeImport()"><section class="modal"><header class="mh"><div><h2>Importar leads</h2><p>O ID interno identifica cada registro e protege o acompanhamento já salvo.</p></div><button class="btn" onclick="closeImport()">Fechar</button></header><div class="mb"><div class="notice"><span class="notice-icon">i</span><div><b>Os contatos vão somente para o Supabase</b>O CSV não será enviado ao repositório GitHub.</div></div><div class="field"><label for="csvFile">Arquivo CSV</label><input id="csvFile" type="file" accept=".csv,text/csv"></div><div class="field" style="margin-top:14px"><label for="highlightIds">IDs destacados em amarelo na planilha</label><textarea id="highlightIds" rows="4" placeholder="Cole IDs separados por vírgula, ponto e vírgula ou linha."></textarea><small class="sub">Novos registros com esses IDs entram como “Contato realizado”.</small></div><button id="importButton" class="btn primary" style="margin-top:14px" onclick="importCsv()">Enviar para o Supabase</button><p id="importResult" class="sub"></p></div></section></div>
-  <div id="toast" class="toast hidden" role="status"></div>
+      <div class="section-title"><div><div class="kicker">Acompanhamento</div><h2>Lista de leads</h2><p>Mude o status direto na linha ou clique em "Registrar contato" para anotar a conversa.</p></div></div>
+      <section class="panel" id="listPanel">
+        <div class="filterbar">
+          <div class="filters">
+            <input id="q" type="search" placeholder="Buscar por nome, cidade, e-mail ou telefone" aria-label="Buscar leads">
+            <select id="stateFilter" aria-label="Estado"><option value="">Todos os estados</option></select>
+            <select id="cityFilter" aria-label="Cidade"><option value="">Todas as cidades</option></select>
+            <select id="permissionFilter" aria-label="Permissão"><option value="">Todas as permissões</option><option value="autorizado">Com autorização</option><option value="sem_autorizacao">Sem autorização</option></select>
+          </div>
+          <div class="chips" id="chips"></div>
+        </div>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Lead</th><th>Contato</th><th>Localização</th><th>Permissão</th><th>Status</th><th>Último contato</th><th>Próximo retorno</th><th></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <footer class="tablefoot"><span id="pageInfo"></span><div class="pager"><button id="prevPage" class="btn" type="button">‹ Anterior</button><button id="nextPage" class="btn" type="button">Próxima ›</button></div></footer>
+      </section>
+
+      <details class="states" id="statesBox">
+        <summary><span>Autorização por estado <span id="stateSummary" class="count" style="margin-left:8px"></span></span></summary>
+        <div class="state-note">Libere um estado somente depois de confirmar a autorização de contato. A alteração vale para todos os leads daquele estado e para toda a equipe. O sistema não envia mensagens.</div>
+        <section id="statePermissions" class="state-grid" aria-label="Autorização por estado"></section>
+      </details>
+    </main>
+  </div>
+
+  <div id="detailOverlay" class="overlay"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="mName">
+    <header class="mh"><div><h2 id="mName"></h2><p id="mLocation"></p></div><button class="btn" type="button" onclick="closeLead()">Fechar</button></header>
+    <div class="mb">
+      <div id="mContact" class="contact-box"></div>
+      <div><div class="group-title">Status do lead</div><div class="seg" id="mStatus" role="group" aria-label="Status do lead"></div></div>
+      <div><div class="group-title">Registrar contato (opcional)</div><div class="seg channels" id="mChannel" role="group" aria-label="Canal do contato"></div></div>
+      <div class="grid2">
+        <div class="field"><label for="mDate">Data do contato</label><input id="mDate" type="date"></div>
+        <div class="field"><label for="mNext">Próximo retorno</label><input id="mNext" type="date"></div>
+      </div>
+      <div class="field"><label for="mNote">Observação do contato / notas</label><textarea id="mNote" placeholder="Ex.: falou com o responsável, pediu retorno em outra data…"></textarea></div>
+      <div class="history"><h3>Histórico</h3><div id="mHistory"></div></div>
+    </div>
+    <footer class="mf"><button class="btn" type="button" onclick="closeLead()">Cancelar</button><button id="saveLeadBtn" class="btn primary big" type="button" onclick="saveLead()">Salvar acompanhamento</button></footer>
+  </section></div>
+
+  <div id="importOverlay" class="overlay"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="importTitle">
+    <header class="mh"><div><h2 id="importTitle">Importar leads</h2><p>O ID interno identifica cada registro e protege o acompanhamento já salvo.</p></div><button class="btn" type="button" onclick="closeImport()">Fechar</button></header>
+    <div class="mb">
+      <div class="state-note"><b>Os contatos vão somente para o Supabase.</b> O CSV não é enviado ao repositório GitHub.</div>
+      <div class="field"><label for="csvFile">Arquivo CSV</label><input id="csvFile" type="file" accept=".csv,text/csv"></div>
+      <div class="field"><label for="highlightIds">IDs destacados em amarelo na planilha</label><textarea id="highlightIds" rows="4" placeholder="Cole os IDs separados por vírgula, ponto e vírgula ou linha."></textarea><small class="sub">Novos registros com esses IDs entram como "Contato realizado".</small></div>
+      <div><button id="importButton" class="btn primary big" type="button" onclick="importCsv()">Enviar para o Supabase</button></div>
+      <p id="importResult" class="sub"></p>
+    </div>
+  </section></div>
+
+  <div id="toast" class="toast hidden" role="status"><span id="toastText"></span><button id="toastAction" type="button" class="hidden"></button></div>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/papaparse@5.7.1/papaparse.min.js"></script>
   <script src="config.js"></script>
   <script>
-    const STATUSES=[['aguardando_autorizacao','Aguardando autorização','p-auth'],['precisa_contatar','Precisa contatar','p-pending'],['contato_realizado','Contato realizado','p-contact'],['sem_resposta','Sem resposta','p-noanswer'],['nao_quis','Não quis','p-declined']];
-    const STATUS_LABEL=Object.fromEntries(STATUSES.map(x=>[x[0],x[1]]));
-    const PAGE_SIZE=100;
+    const STATUSES=[['aguardando_autorizacao','Aguardando autorização'],['precisa_contatar','Precisa contatar'],['contato_realizado','Contato realizado'],['sem_resposta','Sem resposta'],['nao_quis','Não quis']];
+    const STATUS_LABEL=Object.fromEntries(STATUSES);
+    const CHANNELS=['WhatsApp','Ligação','E-mail','Outro'];
+    const PAGE_SIZE=50;
+    const MOVED_MS=6000;            // tempo que um lead que mudou de status fica visível antes de sair do filtro
     const UF_NAMES={AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Ceará',DF:'Distrito Federal',ES:'Espírito Santo',GO:'Goiás',MA:'Maranhão',MT:'Mato Grosso',MS:'Mato Grosso do Sul',MG:'Minas Gerais',PA:'Pará',PB:'Paraíba',PR:'Paraná',PE:'Pernambuco',PI:'Piauí',RJ:'Rio de Janeiro',RN:'Rio Grande do Norte',RS:'Rio Grande do Sul',RO:'Rondônia',RR:'Roraima',SC:'Santa Catarina',SP:'São Paulo',SE:'Sergipe',TO:'Tocantins'};
     const PERM_LABEL={sem_autorizacao:'Sem autorização',autorizado:'Autorizado'};
+
     let sb=null,leads=[],filtered=[],active=null,page=1,channel=null,statePermissions={};
+    let statusFilter='';            // '' = todos; um código de status; ou 'retorno'
+    let appShown=false,appLoading=false,lastSync=null,hiddenAt=null,refreshTimer=null,filterSig='';
+    const moved=new Map();          // id -> {prev, timer}: leads que mudaram e ainda aparecem por alguns segundos
+    let mStatusValue='',mChannelValue='';
+
     const $=id=>document.getElementById(id);
     function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-    function normalizeText(s){return String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
+    function normalizeText(s){return String(s??'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
     function normalizeUf(raw){const t=normalizeText(raw);if(!t)return null;if(t.length===2&&UF_NAMES[t.toUpperCase()])return t.toUpperCase();for(const [code,name]of Object.entries(UF_NAMES))if(normalizeText(name)===t||normalizeText('Estado de '+name)===t||normalizeText('Estado do '+name)===t||normalizeText('Estado da '+name)===t)return code;return null}
     function stateLabel(uf){return UF_NAMES[normalizeUf(uf)]||uf||'UF não informado'}
     function effectivePermission(uf){return statePermissions[normalizeUf(uf)]===true?'autorizado':'sem_autorizacao'}
     function normalizePermission(v){const t=normalizeText(v);if(['autorizado','autorizada','sim'].includes(t))return'autorizado';return'sem_autorizacao'}
     function normalizeStatus(v){const t=normalizeText(v);for(const [code,label]of STATUSES)if(t===normalizeText(label)||t===code.replaceAll('_',' '))return code;return null}
     function fmtDate(d){if(!d)return'—';const a=String(d).slice(0,10).split('-');return a.length===3?a[2]+'/'+a[1]+'/'+a[0]:d}
-    function toast(msg){$('toast').textContent=msg;$('toast').classList.remove('hidden');setTimeout(()=>$('toast').classList.add('hidden'),3800)}
-    async function init(){const c=window.LEADS_CONFIG;if(!window.supabase||!c||!c.url||!c.publishableKey){$('configError').textContent='A configuração pública do Supabase não foi carregada.';$('configError').classList.remove('hidden');return}sb=window.supabase.createClient(c.url,c.publishableKey);const {data:{session}}=await sb.auth.getSession();if(session)await showApp();else $('authScreen').classList.remove('hidden');sb.auth.onAuthStateChange(async(_event,session)=>{if(session)await showApp();else{leads=[];$('appScreen').classList.add('hidden');$('authScreen').classList.remove('hidden')}})}
-    async function showApp(){const {data:{user},error:userError}=await sb.auth.getUser();const {data:member,error:memberError}=user?await sb.from('lead_followup_members').select('user_id').eq('user_id',user.id).maybeSingle():{data:null,error:userError};if(userError||memberError||!member){$('appScreen').classList.add('hidden');$('authScreen').classList.remove('hidden');$('authError').textContent='Esta conta ainda não tem acesso ao acompanhamento. Peça ao responsável para autorizá-la.';return}$('authError').textContent='';$('authScreen').classList.add('hidden');$('appScreen').classList.remove('hidden');await Promise.all([loadLeads(),loadStatePermissions()]);subscribeRealtime()}
+    function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+    function isDue(x){return !!x.proximo_retorno&&String(x.proximo_retorno).slice(0,10)<=today()&&x.status!=='nao_quis'}
+
+    let toastTimer=null;
+    function toast(msg,actionLabel,action){
+      $('toastText').textContent=msg;const b=$('toastAction');
+      if(actionLabel){b.textContent=actionLabel;b.classList.remove('hidden');b.onclick=()=>{hideToast();action()}}else b.classList.add('hidden');
+      $('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,actionLabel?7000:3800)}
+    function hideToast(){$('toast').classList.add('hidden')}
+
+    function setSync(ok,text){const el=$('sync');el.classList.toggle('off',!ok);el.querySelector('span').textContent=text}
+    function syncLabel(){if(!lastSync)return;const s=Math.round((Date.now()-lastSync)/1000);setSync(true,s<60?'Atualizado agora':'Atualizado há '+Math.round(s/60)+' min')}
+    setInterval(syncLabel,30000);
+
+    /* ---------- Login ---------- */
+    async function init(){
+      const c=window.LEADS_CONFIG;
+      if(!window.supabase||!c||!c.url||!c.publishableKey){$('configError').textContent='A configuração pública do Supabase não foi carregada.';$('configError').classList.remove('hidden');return}
+      sb=window.supabase.createClient(c.url,c.publishableKey);
+      const {data:{session}}=await sb.auth.getSession();
+      if(session)await showApp();else $('authScreen').classList.remove('hidden');
+      // A sessão é renovada sozinha (ao voltar para a aba, a cada hora). Isso não pode recarregar o painel.
+      sb.auth.onAuthStateChange((event,session)=>{
+        if(event==='SIGNED_OUT'||!session){appShown=false;leads=[];if(channel){sb.removeChannel(channel);channel=null}$('appScreen').classList.add('hidden');$('authScreen').classList.remove('hidden');return}
+        if(!appShown&&!appLoading)setTimeout(showApp,0);
+      });
+    }
+    async function showApp(){
+      if(appShown||appLoading)return;appLoading=true;
+      try{
+        const {data:{user},error:userError}=await sb.auth.getUser();
+        const {data:member,error:memberError}=user?await sb.from('lead_followup_members').select('user_id').eq('user_id',user.id).maybeSingle():{data:null,error:userError};
+        if(userError||memberError||!member){$('appScreen').classList.add('hidden');$('authScreen').classList.remove('hidden');$('authError').textContent='Esta conta ainda não tem acesso ao acompanhamento. Peça ao responsável para autorizá-la.';return}
+        $('authError').textContent='';$('authScreen').classList.add('hidden');$('appScreen').classList.remove('hidden');
+        appShown=true;
+        await Promise.all([loadLeads(),loadStatePermissions()]);
+        subscribeRealtime();
+      }finally{appLoading=false}
+    }
     $('loginForm').addEventListener('submit',async e=>{e.preventDefault();const b=$('loginButton');b.disabled=true;$('authError').textContent='Verificando acesso…';$('authError').classList.remove('login-error');const {error}=await sb.auth.signInWithPassword({email:$('loginEmail').value.trim(),password:$('loginPassword').value});b.disabled=false;if(error){$('authError').textContent='Não foi possível entrar. Confira convite, e-mail e senha.';$('authError').classList.add('login-error')}});
     $('resetButton').addEventListener('click',async()=>{const email=$('loginEmail').value.trim();if(!email){$('authError').textContent='Informe seu e-mail para receber o link.';return}const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.href.split('#')[0]});$('authError').textContent=error?'Não foi possível enviar o link.':'Se o e-mail for de uma pessoa convidada, o link será enviado.'});
-    async function signOut(){if(channel)await sb.removeChannel(channel);await sb.auth.signOut()}
-    async function loadLeads(){try{let all=[];for(let from=0;;from+=500){const {data,error}=await sb.from('lead_followup_leads').select('*').order('nome').order('id').range(from,from+499);if(error)throw error;all.push(...data);if(data.length<500)break}leads=all;fillFilters();applyFilters()}catch(e){toast('Não foi possível carregar a lista de leads.')}}
-    async function loadStatePermissions(){const {data,error}=await sb.from('lead_followup_state_permissions').select('uf,autorizado');if(error){toast('Não foi possível carregar as permissões por estado.');return}statePermissions=Object.fromEntries((data||[]).map(x=>[x.uf,!!x.autorizado]));renderStatePermissions();render()}
-    function fillFilters(){const uf=$('stateFilter'),cf=$('cityFilter'),sv=uf.value,cv=cf.value;const states=[...new Set(leads.map(x=>normalizeUf(x.uf)).filter(Boolean))].sort((a,b)=>UF_NAMES[a].localeCompare(UF_NAMES[b],'pt-BR'));const cities=[...new Set(leads.map(x=>x.cidade).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));uf.innerHTML='<option value="">Todos os estados</option>'+states.map(x=>'<option value="'+x+'">'+esc(UF_NAMES[x])+'</option>').join('');cf.innerHTML='<option value="">Todas as cidades</option>'+cities.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');uf.value=sv;cf.value=cv;$('statusFilter').innerHTML='<option value="">Todos os status</option>'+STATUSES.map(x=>'<option value="'+x[0]+'">'+esc(x[1])+'</option>').join('')}
-    function applyFilters(){const q=normalizeText($('q').value),s=$('statusFilter').value,u=$('stateFilter').value,c=$('cityFilter').value,p=$('permissionFilter').value;filtered=leads.filter(x=>(!s||x.status===s)&&(!u||normalizeUf(x.uf)===u)&&(!c||x.cidade===c)&&(!p||effectivePermission(x.uf)===p)&&(!q||[x.nome,x.email,x.whatsapp,x.cidade,x.uf,x.id].some(v=>normalizeText(v).includes(q))));page=1;render()}
-    function render(){const counts={};STATUSES.forEach(x=>counts[x[0]]=0);leads.forEach(x=>counts[x.status]=(counts[x.status]||0)+1);$('metrics').innerHTML=STATUSES.map(x=>'<article class="card metric" data-key="'+x[0]+'" onclick="filterStatus(&quot;'+x[0]+'&quot;)"><span>'+esc(x[1])+'</span><b>'+Number(counts[x[0]]||0).toLocaleString('pt-BR')+'</b><small>leads</small></article>').join('');$('resultCount').textContent=filtered.length.toLocaleString('pt-BR')+' de '+leads.length.toLocaleString('pt-BR')+' leads';const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));page=Math.min(page,pages);const list=filtered.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);$('rows').innerHTML=list.map(x=>{const perm=effectivePermission(x.uf);return '<tr><td><div class="name">'+esc(x.nome)+'</div><div class="sub">'+esc(x.id)+'</div></td><td>'+esc(x.whatsapp||'—')+'<div class="sub">'+esc(x.email||'')+'</div></td><td>'+esc(x.cidade||'—')+(x.uf?', '+esc(stateLabel(x.uf)):'')+'</td><td><span class="pill '+(perm==='autorizado'?'is-authorized':'is-unauthorized')+'">'+esc(PERM_LABEL[perm])+'</span></td><td><select class="table-status" aria-label="Status de '+esc(x.nome)+'" onchange="changeStatus(&quot;'+esc(x.id)+'&quot;,this.value)">'+STATUSES.map(s=>'<option value="'+s[0]+'" '+(s[0]===x.status?'selected':'')+'>'+esc(s[1])+'</option>').join('')+'</select></td><td>'+(x.ultimo_contato_em?esc(fmtDate(x.ultimo_contato_em)):'—')+(x.ultimo_contato_canal?'<div class="sub">'+esc(x.ultimo_contato_canal)+'</div>':'')+'</td><td><button class="rowbtn" onclick="openLead(&quot;'+esc(x.id)+'&quot;)">Abrir</button></td></tr>'}).join('')||'<tr><td colspan="7" class="empty">Nenhum lead encontrado com esses filtros.</td></tr>';$('pageInfo').textContent='Página '+page+' de '+pages;$('prevPage').disabled=page<=1;$('nextPage').disabled=page>=pages}
-    function renderStatePermissions(){const counts={};leads.forEach(x=>{const uf=normalizeUf(x.uf)||'SEM_UF';counts[uf]=(counts[uf]||0)+1});const states=Object.keys(counts).sort((a,b)=>a==='SEM_UF'?1:b==='SEM_UF'?-1:UF_NAMES[a].localeCompare(UF_NAMES[b],'pt-BR'));const authorized=states.filter(uf=>uf!=='SEM_UF'&&statePermissions[uf]).length,unauthorized=states.filter(uf=>uf!=='SEM_UF'&&!statePermissions[uf]).length;$('stateSummary').textContent=authorized+' liberado'+(authorized===1?'':'s')+' · '+unauthorized+' sem autorização';$('statePermissions').innerHTML=states.map(uf=>{const count=counts[uf],isUnknown=uf==='SEM_UF',isOn=!isUnknown&&statePermissions[uf]===true,label=isUnknown?'UF não informado':UF_NAMES[uf];return '<article class="state-card"><div class="state-top"><strong>'+esc(label)+(isUnknown?'':' ('+uf+')')+'</strong><span class="state-badge '+(isOn?'is-authorized':'is-unauthorized')+'">'+(isOn?'Autorizado':'Sem autorização')+'</span></div><div class="state-count"><b>'+count.toLocaleString('pt-BR')+'</b> lead'+(count===1?'':'s')+' neste estado</div><div class="state-bottom">'+(isUnknown?'<span class="sub">Corrija o UF para liberar</span>':'<button class="state-toggle '+(isOn?'revoke':'')+'" onclick="setStatePermission(\''+uf+'\','+(!isOn)+')">'+(isOn?'Revogar autorização':'Liberar estado')+'</button>')+'</div></article>'}).join('')||'<article class="state-card">Importe leads para começar.</article>'}
-    function filterStatus(s){$('statusFilter').value=$('statusFilter').value===s?'':s;applyFilters()}function changePage(d){page+=d;render()}
-    async function changeStatus(id,status){const old=leads.find(x=>x.id===id);if(!old)return;const {error}=await sb.from('lead_followup_leads').update({status}).eq('id',id);if(error){toast('Não foi possível salvar o status.');applyFilters();return}old.status=status;render()}
-    async function setStatePermission(uf,autorizado){const count=leads.filter(x=>normalizeUf(x.uf)===uf).length;const action=autorizado?'liberar':'revogar';const message=autorizado?'Confirme que a autorização de contato foi obtida para '+UF_NAMES[uf]+'. '+count+' leads passarão a aparecer como autorizados.':'Revogar a autorização de contato para '+UF_NAMES[uf]+'? Os '+count+' leads passarão a aparecer sem autorização.';if(!confirm(message))return;const {error}=await sb.rpc('lead_followup_set_state_permission',{p_uf:uf,p_autorizado:autorizado});if(error){toast('Não foi possível '+action+' a autorização para o estado.');return}statePermissions[uf]=autorizado;renderStatePermissions();applyFilters();toast(autorizado?'Estado liberado. Os leads deste UF aparecem como autorizados.':'Autorização revogada para este estado.')}
-    async function openLead(id){active=leads.find(x=>x.id===id);if(!active)return;const perm=PERM_LABEL[effectivePermission(active.uf)];$('mName').textContent=active.nome;$('mLocation').textContent=[active.cidade,stateLabel(active.uf)].filter(Boolean).join(' · ');$('mContact').innerHTML='Permissão de contato: <b>'+esc(perm)+'</b> para o estado de '+esc(stateLabel(active.uf))+'. A permissão é controlada na seção “Autorização por estado”.<br><br>WhatsApp: <b>'+esc(active.whatsapp||'não informado')+'</b><br>E-mail: <b>'+esc(active.email||'não informado')+'</b>';$('mStatus').innerHTML=STATUSES.map(s=>'<option value="'+s[0]+'" '+(s[0]===active.status?'selected':'')+'>'+esc(s[1])+'</option>').join('');$('mNext').value=active.proximo_retorno||'';$('mDate').value='';$('mChannel').value='';$('mNote').value=active.notas||'';$('detailOverlay').classList.add('open');await loadHistory(id)}
+    async function signOut(){if(channel){await sb.removeChannel(channel);channel=null}await sb.auth.signOut()}
+
+    /* ---------- Dados ---------- */
+    async function loadLeads(){
+      try{
+        let all=[];
+        for(let from=0;;from+=500){const {data,error}=await sb.from('lead_followup_leads').select('*').order('nome').order('id').range(from,from+499);if(error)throw error;all.push(...data);if(data.length<500)break}
+        leads=all;lastSync=Date.now();syncLabel();fillFilters();refresh(false);
+      }catch(e){setSync(false,'Sem conexão');toast('Não foi possível carregar a lista de leads.')}
+    }
+    async function loadStatePermissions(){const {data,error}=await sb.from('lead_followup_state_permissions').select('uf,autorizado');if(error){toast('Não foi possível carregar as permissões por estado.');return}statePermissions=Object.fromEntries((data||[]).map(x=>[x.uf,!!x.autorizado]));renderStatePermissions();refresh(false)}
+
+    // Mudanças feitas por qualquer pessoa chegam aqui, uma por vez: atualiza só aquele lead, sem recarregar a lista.
+    function applyRemote(p){
+      const rec=p.new&&p.new.id?p.new:null, oldId=p.old&&p.old.id;
+      if(p.eventType==='DELETE'&&oldId){leads=leads.filter(x=>x.id!==oldId)}
+      else if(rec){const i=leads.findIndex(x=>x.id===rec.id);if(i>=0)leads[i]={...leads[i],...rec};else leads.push(rec)}
+      lastSync=Date.now();syncLabel();
+      clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{fillFilters();refresh(false)},250);
+    }
+    function subscribeRealtime(){
+      if(channel)sb.removeChannel(channel);
+      channel=sb.channel('lead-followup-shared')
+        .on('postgres_changes',{event:'*',schema:'public',table:'lead_followup_leads'},applyRemote)
+        .on('postgres_changes',{event:'*',schema:'public',table:'lead_followup_events'},p=>{if(active&&p.new&&p.new.lead_id===active.id)loadHistory(active.id)})
+        .on('postgres_changes',{event:'*',schema:'public',table:'lead_followup_state_permissions'},()=>loadStatePermissions())
+        .subscribe(s=>{if(s==='SUBSCRIBED')syncLabel();else if(s==='CHANNEL_ERROR'||s==='TIMED_OUT')setSync(false,'Reconectando…')});
+    }
+    // Se a aba ficou escondida por muito tempo, busca o que mudou sem mexer em filtro, página ou rolagem.
+    document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();return}if(appShown&&hiddenAt&&Date.now()-hiddenAt>5*60*1000)loadLeads();hiddenAt=null});
+
+    /* ---------- Filtros ---------- */
+    function fillFilters(){
+      const states=[...new Set(leads.map(x=>normalizeUf(x.uf)).filter(Boolean))].sort((a,b)=>UF_NAMES[a].localeCompare(UF_NAMES[b],'pt-BR'));
+      const cities=[...new Set(leads.map(x=>x.cidade).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+      const sig=states.join(',')+'|'+cities.join(',');
+      if(sig===filterSig)return;   // nada mudou: não reconstrói os seletores
+      filterSig=sig;
+      const uf=$('stateFilter'),cf=$('cityFilter'),sv=uf.value,cv=cf.value;
+      uf.innerHTML='<option value="">Todos os estados</option>'+states.map(x=>'<option value="'+x+'">'+esc(UF_NAMES[x])+'</option>').join('');
+      cf.innerHTML='<option value="">Todas as cidades</option>'+cities.map(x=>'<option value="'+esc(x)+'">'+esc(x)+'</option>').join('');
+      uf.value=sv;cf.value=cv;
+    }
+    function matches(x){
+      const q=normalizeText($('q').value),u=$('stateFilter').value,c=$('cityFilter').value,p=$('permissionFilter').value;
+      const st=!statusFilter||(statusFilter==='retorno'?isDue(x):x.status===statusFilter);
+      return st&&(!u||normalizeUf(x.uf)===u)&&(!c||x.cidade===c)&&(!p||effectivePermission(x.uf)===p)&&(!q||[x.nome,x.email,x.whatsapp,x.cidade,x.uf,x.id].some(v=>normalizeText(v).includes(q)));
+    }
+    // resetPage=true só quando a própria pessoa muda um filtro. Atualizações de dados mantêm a página.
+    function refresh(resetPage){
+      filtered=leads.filter(x=>matches(x)||moved.has(x.id));
+      if(resetPage)page=1;
+      renderTiles();renderChips();renderRows();
+    }
+    function onFilterChange(){refresh(true)}
+    let qTimer=null;
+    $('q').addEventListener('input',()=>{clearTimeout(qTimer);qTimer=setTimeout(onFilterChange,200)});
+    ['stateFilter','cityFilter','permissionFilter'].forEach(id=>$(id).addEventListener('change',onFilterChange));
+    function setStatusFilter(s){statusFilter=statusFilter===s?'':s;clearMoved();refresh(true);$('listPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+    function clearFilters(){statusFilter='';$('q').value='';$('stateFilter').value='';$('cityFilter').value='';$('permissionFilter').value='';clearMoved();refresh(true)}
+    function clearMoved(){for(const m of moved.values())clearTimeout(m.timer);moved.clear()}
+
+    /* ---------- Desenho ---------- */
+    function renderTiles(){
+      const counts={};STATUSES.forEach(x=>counts[x[0]]=0);leads.forEach(x=>counts[x.status]=(counts[x.status]||0)+1);
+      const due=leads.filter(isDue).length;
+      const tile=(key,label,n,cls,note)=>'<button type="button" class="tile '+cls+'" aria-pressed="'+(statusFilter===key)+'" onclick="setStatusFilter(\''+key+'\')"><span class="t-label">'+esc(label)+'</span><b>'+Number(n).toLocaleString('pt-BR')+'</b><small>'+note+'</small></button>';
+      $('tiles').innerHTML=tile('', 'Todos', leads.length, 'all', 'leads na base')
+        +STATUSES.map(([k,l])=>tile(k,l,counts[k]||0,'st-'+k,'leads')).join('')
+        +tile('retorno','Retornos para hoje',due,'st-retorno','vencidos ou de hoje');
+    }
+    function renderChips(){
+      const chips=[];
+      if(statusFilter)chips.push(['Status: '+(statusFilter==='retorno'?'Retornos para hoje':STATUS_LABEL[statusFilter]),()=>{statusFilter='';clearMoved();refresh(true)}]);
+      if($('stateFilter').value)chips.push(['Estado: '+UF_NAMES[$('stateFilter').value],()=>{$('stateFilter').value='';refresh(true)}]);
+      if($('cityFilter').value)chips.push(['Cidade: '+$('cityFilter').value,()=>{$('cityFilter').value='';refresh(true)}]);
+      if($('permissionFilter').value)chips.push(['Permissão: '+PERM_LABEL[$('permissionFilter').value],()=>{$('permissionFilter').value='';refresh(true)}]);
+      if($('q').value.trim())chips.push(['Busca: "'+$('q').value.trim()+'"',()=>{$('q').value='';refresh(true)}]);
+      window._chipActions=chips.map(c=>c[1]);
+      $('chips').innerHTML='<span class="count">'+filtered.length.toLocaleString('pt-BR')+' de '+leads.length.toLocaleString('pt-BR')+' leads</span>'
+        +chips.map((c,i)=>'<span class="chip">'+esc(c[0])+'<button type="button" aria-label="Tirar filtro" onclick="_chipActions['+i+']()">×</button></span>').join('')
+        +(chips.length?'<button type="button" class="linkbtn" onclick="clearFilters()">Limpar filtros</button>':'');
+    }
+    function renderRows(){
+      const pages=Math.max(1,Math.ceil(filtered.length/PAGE_SIZE));page=Math.min(page,pages);
+      const list=filtered.slice((page-1)*PAGE_SIZE,page*PAGE_SIZE);
+      const t=today();
+      $('rows').innerHTML=list.map(x=>{
+        const perm=effectivePermission(x.uf),m=moved.get(x.id);
+        const nr=x.proximo_retorno?String(x.proximo_retorno).slice(0,10):'';
+        const nrHtml=nr?('<span class="'+(nr<t&&x.status!=='nao_quis'?'due-late':nr===t?'due':'')+'">'+esc(fmtDate(nr))+'</span>'+(nr<t&&x.status!=='nao_quis'?'<div class="sub">atrasado</div>':nr===t?'<div class="sub">hoje</div>':'')):'—';
+        return '<tr class="lead-row st-'+esc(x.status)+(m?' moved':'')+'" data-id="'+esc(x.id)+'">'
+          +'<td><div class="name">'+esc(x.nome)+'</div><div class="sub">'+esc(x.id)+'</div>'
+            +(m?'<div class="moved-note">Agora em "'+esc(STATUS_LABEL[x.status]||x.status)+'". Sai desta lista em instantes. <button type="button" onclick="undoStatus(\''+esc(x.id)+'\')">Desfazer</button></div>':'')+'</td>'
+          +'<td data-l="Contato">'+esc(x.whatsapp||'—')+'<div class="sub">'+esc(x.email||'')+'</div></td>'
+          +'<td data-l="Localização">'+esc(x.cidade||'—')+(x.uf?'<div class="sub">'+esc(stateLabel(x.uf))+'</div>':'')+'</td>'
+          +'<td data-l="Permissão"><span class="pill '+(perm==='autorizado'?'is-authorized':'is-unauthorized')+'">'+esc(PERM_LABEL[perm])+'</span></td>'
+          +'<td data-l="Status"><select class="status-select" aria-label="Status de '+esc(x.nome)+'" onchange="changeStatus(\''+esc(x.id)+'\',this.value)">'+STATUSES.map(s=>'<option value="'+s[0]+'"'+(s[0]===x.status?' selected':'')+'>'+esc(s[1])+'</option>').join('')+'</select></td>'
+          +'<td data-l="Último contato">'+(x.ultimo_contato_em?esc(fmtDate(x.ultimo_contato_em)):'—')+(x.ultimo_contato_canal?'<div class="sub">'+esc(x.ultimo_contato_canal)+'</div>':'')+'</td>'
+          +'<td data-l="Próximo retorno">'+nrHtml+'</td>'
+          +'<td><div class="row-actions"><button type="button" class="btn contact" onclick="openLead(\''+esc(x.id)+'\',true)">Registrar contato</button><button type="button" class="btn" onclick="openLead(\''+esc(x.id)+'\')">Abrir</button></div></td>'
+          +'</tr>'}).join('')||'<tr><td colspan="8" class="empty">Nenhum lead encontrado com esses filtros.'+(statusFilter||$('q').value?' <button type="button" class="linkbtn" onclick="clearFilters()">Limpar filtros</button>':'')+'</td></tr>';
+      $('pageInfo').textContent='Página '+page+' de '+pages+' · '+filtered.length.toLocaleString('pt-BR')+' leads nesta lista';
+      $('prevPage').disabled=page<=1;$('nextPage').disabled=page>=pages;
+    }
+    function changePage(d){page+=d;renderRows();$('listPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+    $('prevPage').addEventListener('click',()=>changePage(-1));
+    $('nextPage').addEventListener('click',()=>changePage(1));
+
+    // Um lead que muda de status e sai do filtro fica visível por alguns segundos, com "Desfazer".
+    function markMoved(id,prev){
+      const old=moved.get(id);if(old)clearTimeout(old.timer);
+      const lead=leads.find(x=>x.id===id);
+      if(!lead||matches(lead)){moved.delete(id);return}
+      moved.set(id,{prev:old?old.prev:prev,timer:setTimeout(()=>{moved.delete(id);refresh(false)},MOVED_MS)});
+    }
+
+    /* ---------- Status ---------- */
+    async function changeStatus(id,status,{silent}={}){
+      const lead=leads.find(x=>x.id===id);if(!lead||lead.status===status)return;
+      const prev=lead.status;
+      lead.status=status;markMoved(id,prev);refresh(false);   // muda na tela na hora
+      const {error}=await sb.from('lead_followup_leads').update({status}).eq('id',id);
+      if(error){lead.status=prev;moved.delete(id);refresh(false);toast('Não foi possível salvar o status. Tente de novo.');return}
+      if(!silent)toast('"'+lead.nome+'" agora está em '+STATUS_LABEL[status]+'.','Desfazer',()=>undoStatus(id,prev));
+    }
+    function undoStatus(id,prevOverride){
+      const m=moved.get(id);const prev=prevOverride||(m&&m.prev);if(!prev)return;
+      if(m){clearTimeout(m.timer);moved.delete(id)}
+      changeStatus(id,prev,{silent:true}).then(()=>toast('Alteração desfeita.'));
+    }
+
+    /* ---------- Autorização por estado ---------- */
+    function renderStatePermissions(){
+      const counts={};leads.forEach(x=>{const uf=normalizeUf(x.uf)||'SEM_UF';counts[uf]=(counts[uf]||0)+1});
+      const states=Object.keys(counts).sort((a,b)=>a==='SEM_UF'?1:b==='SEM_UF'?-1:UF_NAMES[a].localeCompare(UF_NAMES[b],'pt-BR'));
+      const authorized=states.filter(uf=>uf!=='SEM_UF'&&statePermissions[uf]).length,unauthorized=states.filter(uf=>uf!=='SEM_UF'&&!statePermissions[uf]).length;
+      $('stateSummary').textContent=authorized+' liberado'+(authorized===1?'':'s')+' · '+unauthorized+' sem autorização';
+      $('statePermissions').innerHTML=states.map(uf=>{const count=counts[uf],isUnknown=uf==='SEM_UF',isOn=!isUnknown&&statePermissions[uf]===true,label=isUnknown?'UF não informado':UF_NAMES[uf];
+        return '<article class="state-card"><div class="state-top"><strong>'+esc(label)+(isUnknown?'':' ('+uf+')')+'</strong><span class="pill '+(isOn?'is-authorized':'is-unauthorized')+'">'+(isOn?'Autorizado':'Sem autorização')+'</span></div><div class="state-count"><b>'+count.toLocaleString('pt-BR')+'</b> lead'+(count===1?'':'s')+' neste estado</div>'
+          +(isUnknown?'<span class="sub">Corrija o UF para liberar</span>':'<button type="button" class="state-toggle '+(isOn?'revoke':'')+'" onclick="setStatePermission(\''+uf+'\','+(!isOn)+')">'+(isOn?'Revogar autorização':'Liberar estado')+'</button>')+'</article>'}).join('')||'<article class="state-card">Importe leads para começar.</article>';
+    }
+    async function setStatePermission(uf,autorizado){
+      const count=leads.filter(x=>normalizeUf(x.uf)===uf).length;const action=autorizado?'liberar':'revogar';
+      const message=autorizado?'Confirme que a autorização de contato foi obtida para '+UF_NAMES[uf]+'. '+count+' leads passarão a aparecer como autorizados.':'Revogar a autorização de contato para '+UF_NAMES[uf]+'? Os '+count+' leads passarão a aparecer sem autorização.';
+      if(!confirm(message))return;
+      const {error}=await sb.rpc('lead_followup_set_state_permission',{p_uf:uf,p_autorizado:autorizado});
+      if(error){toast('Não foi possível '+action+' a autorização para o estado.');return}
+      statePermissions[uf]=autorizado;renderStatePermissions();refresh(false);
+      toast(autorizado?'Estado liberado. Os leads deste estado aparecem como autorizados.':'Autorização revogada para este estado.');
+    }
+
+    /* ---------- Modal do lead ---------- */
+    function renderSeg(){
+      $('mStatus').innerHTML=STATUSES.map(([k,l])=>'<button type="button" class="st-'+k+'" aria-pressed="'+(mStatusValue===k)+'" onclick="pickStatus(\''+k+'\')">'+esc(l)+'</button>').join('');
+      $('mChannel').innerHTML=CHANNELS.map(c=>'<button type="button" aria-pressed="'+(mChannelValue===c)+'" onclick="pickChannel(\''+c+'\')">'+esc(c)+'</button>').join('');
+    }
+    function pickStatus(k){mStatusValue=k;renderSeg()}
+    function pickChannel(c){
+      mChannelValue=mChannelValue===c?'':c;
+      if(mChannelValue&&!$('mDate').value)$('mDate').value=today();
+      // Ao registrar um contato com quem estava para contatar, sugere "Contato realizado"
+      if(mChannelValue&&active&&['precisa_contatar','aguardando_autorizacao'].includes(active.status)&&mStatusValue===active.status)mStatusValue='contato_realizado';
+      renderSeg();
+    }
+    async function openLead(id,contact){
+      active=leads.find(x=>x.id===id);if(!active)return;
+      const perm=PERM_LABEL[effectivePermission(active.uf)];
+      $('mName').textContent=active.nome;
+      $('mLocation').textContent=[active.cidade,stateLabel(active.uf)].filter(Boolean).join(' · ');
+      $('mContact').innerHTML='<div>Permissão de contato: <b>'+esc(perm)+'</b> para '+esc(stateLabel(active.uf))+'.</div><div>WhatsApp: <b>'+esc(active.whatsapp||'não informado')+'</b> · E-mail: <b>'+esc(active.email||'não informado')+'</b></div>';
+      mStatusValue=active.status;mChannelValue='';
+      $('mNext').value=active.proximo_retorno?String(active.proximo_retorno).slice(0,10):'';$('mDate').value='';$('mNote').value=active.notas||'';
+      if(contact)pickChannel('WhatsApp');else renderSeg();
+      $('detailOverlay').classList.add('open');
+      await loadHistory(id);
+    }
     async function loadHistory(id){const {data,error}=await sb.from('lead_followup_events').select('*').eq('lead_id',id).order('created_at',{ascending:false}).limit(100);$('mHistory').innerHTML=error?'<div class="sub">Não foi possível carregar o histórico.</div>':data.length?data.map(e=>'<div class="event"><b>'+esc(eventTitle(e))+'</b>'+(e.descricao?': '+esc(e.descricao):'')+'<small>'+(e.data_contato?fmtDate(e.data_contato)+' · ':'')+fmtDate(e.created_at)+'</small></div>').join(''):'<div class="sub">Nenhuma interação registrada.</div>'}
     function eventTitle(e){if(e.tipo==='status')return'Status: '+(STATUS_LABEL[e.status_anterior]||'—')+' → '+(STATUS_LABEL[e.status_novo]||'—');if(e.tipo==='contato')return'Contato · '+(e.canal||'canal não informado');if(e.tipo==='importacao')return'Importação da planilha';if(e.tipo==='permissao')return'Permissão de contato alterada';if(e.tipo==='nota')return'Nota atualizada';return e.tipo||'Registro'}
     function closeLead(){$('detailOverlay').classList.remove('open');active=null}
-    async function saveLead(){if(!active)return;const b=$('saveLeadBtn');b.disabled=true;const changes={status:$('mStatus').value,proximo_retorno:$('mNext').value||null,notas:$('mNote').value.trim()||null};const {error}=await sb.from('lead_followup_leads').update(changes).eq('id',active.id);if(error){b.disabled=false;toast('Não foi possível salvar.');return}Object.assign(active,changes);const ch=$('mChannel').value;if(ch){const date=$('mDate').value||null;const description=$('mNote').value.trim()||null;const {error:ee}=await sb.from('lead_followup_events').insert({lead_id:active.id,tipo:'contato',canal:ch,data_contato:date,descricao:description});if(ee){b.disabled=false;toast('Lead salvo; falha ao registrar o contato.');return}active.ultimo_contato_canal=ch;active.ultimo_contato_em=date;const {error:updateError}=await sb.from('lead_followup_leads').update({ultimo_contato_canal:ch,ultimo_contato_em:date}).eq('id',active.id);if(updateError){b.disabled=false;toast('Lead salvo, mas o último contato não foi atualizado.');return}}b.disabled=false;closeLead();render();toast('Acompanhamento salvo.')}
-    function subscribeRealtime(){if(channel)sb.removeChannel(channel);channel=sb.channel('lead-followup-shared').on('postgres_changes',{event:'*',schema:'public',table:'lead_followup_leads'},()=>loadLeads()).on('postgres_changes',{event:'*',schema:'public',table:'lead_followup_events'},p=>{if(active&&p.new&&p.new.lead_id===active.id)loadHistory(active.id)}).on('postgres_changes',{event:'*',schema:'public',table:'lead_followup_state_permissions'},()=>loadStatePermissions()).subscribe()}
+    async function saveLead(){
+      if(!active)return;const b=$('saveLeadBtn');b.disabled=true;
+      const prevStatus=active.status;
+      const changes={status:mStatusValue||active.status,proximo_retorno:$('mNext').value||null,notas:$('mNote').value.trim()||null};
+      const {error}=await sb.from('lead_followup_leads').update(changes).eq('id',active.id);
+      if(error){b.disabled=false;toast('Não foi possível salvar.');return}
+      Object.assign(active,changes);
+      const ch=mChannelValue;
+      if(ch){
+        const date=$('mDate').value||today();const description=$('mNote').value.trim()||null;
+        const {error:ee}=await sb.from('lead_followup_events').insert({lead_id:active.id,tipo:'contato',canal:ch,data_contato:date,descricao:description});
+        if(ee){b.disabled=false;toast('Lead salvo; falha ao registrar o contato.');return}
+        active.ultimo_contato_canal=ch;active.ultimo_contato_em=date;
+        const {error:updateError}=await sb.from('lead_followup_leads').update({ultimo_contato_canal:ch,ultimo_contato_em:date}).eq('id',active.id);
+        if(updateError){b.disabled=false;toast('Lead salvo, mas o último contato não foi atualizado.');return}
+      }
+      b.disabled=false;
+      const id=active.id,nome=active.nome,changed=prevStatus!==changes.status;
+      if(changed)markMoved(id,prevStatus);
+      closeLead();refresh(false);
+      if(changed)toast('Acompanhamento salvo. "'+nome+'" agora está em '+STATUS_LABEL[changes.status]+'.','Desfazer',()=>undoStatus(id,prevStatus));
+      else toast('Acompanhamento salvo.');
+    }
+    $('detailOverlay').addEventListener('click',e=>{if(e.target===$('detailOverlay'))closeLead()});
+    $('importOverlay').addEventListener('click',e=>{if(e.target===$('importOverlay'))closeImport()});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('detailOverlay').classList.contains('open'))closeLead();else if($('importOverlay').classList.contains('open'))closeImport()}});
+
+    /* ---------- Importar e exportar ---------- */
     function openImport(){$('importOverlay').classList.add('open')}function closeImport(){$('importOverlay').classList.remove('open')}
     function headerMap(h){const t=normalizeText(h),a={id:['id','id interno','codigo'],nome:['nome','name','nome completo'],whatsapp:['whatsapp','whats','telefone','celular'],email:['email','e mail'],cidade:['cidade','municipio'],uf:['uf','estado','sigla uf'],status:['status','situacao'],whatsapp_permissao:['permissao whatsapp','whatsapp permissao','autorizacao whatsapp'],email_permissao:['permissao email','permissao e mail','email permissao','autorizacao email']};for(const [k,v]of Object.entries(a))if(v.includes(t))return k;return null}
     function buildRows(records,highlighted){const seen=new Map();for(const rec of records){const r={};for(const [h,v]of Object.entries(rec)){const k=headerMap(h);if(k&&r[k]===undefined)r[k]=String(v??'').trim()}const id=(r.id||'').trim();if(!id)continue;seen.set(id,{id,nome:r.nome||'',whatsapp:r.whatsapp||null,email:r.email||null,cidade:r.cidade||null,uf:normalizeUf(r.uf),status:highlighted.has(id)?'contato_realizado':(normalizeStatus(r.status)||'aguardando_autorizacao'),whatsapp_permissao:normalizePermission(r.whatsapp_permissao),email_permissao:normalizePermission(r.email_permissao)})}return Array.from(seen.values())}
     async function importCsv(){const file=$('csvFile').files[0];if(!file){toast('Escolha o arquivo CSV.');return}const b=$('importButton');b.disabled=true;$('importResult').textContent='Lendo arquivo…';try{const parsed=Papa.parse(await file.text(),{header:true,skipEmptyLines:true});if(parsed.errors.length)throw new Error('CSV com erro de leitura');const highlighted=new Set($('highlightIds').value.split(/[\s,;]+/).map(x=>x.trim()).filter(Boolean));const data=buildRows(parsed.data,highlighted);let ins=0,upd=0;for(let i=0;i<data.length;i+=500){const {data:r,error}=await sb.rpc('lead_followup_import',{p_rows:data.slice(i,i+500),p_highlight_ids:Array.from(highlighted)});if(error)throw error;ins+=r.inseridos||0;upd+=r.atualizados||0}$('importResult').textContent=ins+' novos, '+upd+' atualizados. Status e permissões existentes foram preservados.';await Promise.all([loadLeads(),loadStatePermissions()]);toast('Importação concluída.')}catch(e){$('importResult').textContent='Falha na importação. Confira o arquivo e os cabeçalhos.';toast('Erro ao importar: '+e.message)}finally{b.disabled=false}}
     function csvEscape(v){const s=String(v??'');return/[",;\n\r]/.test(s)?'"'+s.replaceAll('"','""')+'"':s}function download(name,data,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-    function exportCsv(){const h=['id','nome','whatsapp','email','cidade','uf','status','whatsapp_permissao','email_permissao','proximo_retorno','notas','ultimo_contato_canal','ultimo_contato_em'];const rows=[h.join(';')].concat(leads.map(x=>{const p=effectivePermission(x.uf);return h.map(k=>csvEscape(k==='whatsapp_permissao'||k==='email_permissao'?p:x[k])).join(';')}));download('acompanhamento-leads.csv','\ufeff'+rows.join('\r\n'),'text/csv;charset=utf-8')}
+    function exportCsv(){const h=['id','nome','whatsapp','email','cidade','uf','status','whatsapp_permissao','email_permissao','proximo_retorno','notas','ultimo_contato_canal','ultimo_contato_em'];const rows=[h.join(';')].concat(leads.map(x=>{const p=effectivePermission(x.uf);return h.map(k=>csvEscape(k==='whatsapp_permissao'||k==='email_permissao'?p:x[k])).join(';')}));download('acompanhamento-leads.csv','﻿'+rows.join('\r\n'),'text/csv;charset=utf-8')}
     async function exportBackup(){try{const {data,error}=await sb.from('lead_followup_events').select('*').order('created_at');if(error)throw error;const enriched=leads.map(x=>({...x,whatsapp_permissao:effectivePermission(x.uf),email_permissao:effectivePermission(x.uf)}));download('backup-acompanhamento-leads.json',JSON.stringify({exportado_em:new Date().toISOString(),leads:enriched,eventos:data,permissoes_por_estado:statePermissions},null,2),'application/json')}catch(e){toast('Não foi possível gerar o backup.')}}
+
     init();
   </script>
 </body>
